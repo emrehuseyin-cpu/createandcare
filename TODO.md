@@ -29,7 +29,7 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 - [x] `[CONTACT NAME — ESKİŞEHİR]`, `[POSTAL ADDRESS — MODERN GELİŞİM DERNEĞİ]`, `[PHONE — ESKİŞEHİR]` (`src/pages/contact/index.astro` & `src/pages/imprint/index.astro`)
 
 ## 5. Seed News & Events Content (`src/content/`)
-- [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/news/kick-off-three-partners-one-plan.md`
+- [x] `[TO BE WRITTEN BY PARTNERS]` in `src/content/news/kick-off-three-partners-one-plan.md` (updated with Bonn Kick-Off summary and 4 consented photos)
 - [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/news/training-week-in-madeira.md`
 - [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/events/training-course-madeira-february-2027.md`
 - [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/events/local-workshops-may-2027.md`

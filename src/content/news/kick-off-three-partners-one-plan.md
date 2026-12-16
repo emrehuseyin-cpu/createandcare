@@ -15,8 +15,6 @@ gallery:
 consent: true
 ---
 
-From **28 to 30 November 2026**, representatives of **Integrational e.V.** (Bonn, Germany), **Associação Ramifica** (Funchal, Madeira, Portugal) and **Modern Gelişim Derneği** (Eskişehir, Türkiye) came together in Bonn for the official Kick-Off meeting (`A1.1`) of **CREATE & CARE**.
+From **28 to 30 November 2026**, representatives of **Integrational e.V.** (Bonn, Germany), **Associação Ramifica** (Funchal, Madeira, Portugal) and **Modern Gelişim Derneği** (Eskişehir, Türkiye) came together in Bonn for the official Kick-Off meeting (A1.1) of **CREATE & CARE**.
 
 Over three collaborative days, the partnership finalised the 18-month work plan, confirmed dates for our February 2027 educator training course in Madeira and May 2027 local adult workshops, and established shared non-clinical safeguarding, photo consent and evaluation workflows.
-
-[TO BE WRITTEN BY PARTNERS]

@@ -20,32 +20,54 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
   month: 'long',
   year: 'numeric',
 });
+
+const categoryLabels: Record<string, string> = {
+  news: 'News',
+  call: 'Open Call',
+  update: 'Update',
+};
 ---
 
 <BaseLayout title={post.data.title} description={post.data.summary}>
   <article>
     <header class="page-hero band-mint">
-      <div class="container page-hero-inner">
+      <div class="container article-header-inner">
         <div class="article-stamps">
           <Stamp text={formattedDate} variant="brick" rotate={-1.5} />
           <Stamp text={post.data.city} variant="dashed" fill="paper" rotate={1.5} />
+          <Stamp
+            text={categoryLabels[post.data.category] || 'News'}
+            variant="dashed"
+            fill="butter"
+            rotate={-0.8}
+          />
         </div>
         <h1>{post.data.title}</h1>
         <p class="lead">{post.data.summary}</p>
       </div>
     </header>
 
-    <div class="section-band band-paper">
+    <section class="section-band band-paper">
       <div class="container">
         <div class="article-card">
           {post.data.image && (
             <figure class="article-figure">
-              <Image
-                src={post.data.image}
-                alt={post.data.imageAlt || post.data.title}
-                widths={[480, 800, 1100]}
-                sizes="(max-width: 800px) 100vw, 800px"
-              />
+              <button
+                type="button"
+                class="photo-trigger"
+                data-lightbox-src={post.data.image.src}
+                data-lightbox-alt={post.data.imageAlt || post.data.title}
+                aria-label={`View full-size photo: ${post.data.imageAlt || post.data.title}`}
+              >
+                <Image
+                  src={post.data.image}
+                  alt={post.data.imageAlt || post.data.title}
+                  widths={[540, 960, 1200]}
+                  sizes="(max-width: 960px) 100vw, 880px"
+                  class="article-hero-img"
+                />
+                <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+              </button>
               {post.data.imageAlt && (
                 <figcaption>
                   {post.data.imageAlt} · Published with written participant consent.
@@ -54,141 +76,335 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
             </figure>
           )}
 
-          <div class="prose">
+          <div class="prose article-prose">
             <Content />
           </div>
 
-          {post.data.gallery && post.data.gallery.length > 0 && (
-            <section class="article-gallery" aria-label="Photo gallery">
-              <h2>More photos from this milestone</h2>
-              <div class="gallery-grid">
-                {post.data.gallery.map((photo) => (
-                  <figure class="gallery-item">
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      widths={[360, 640]}
-                      sizes="(max-width: 720px) 100vw, 240px"
-                      class="gallery-img"
-                    />
-                    <figcaption>{photo.alt}</figcaption>
-                  </figure>
-                ))}
-              </div>
-              <p class="gallery-consent-note">
-                All photos are published with written consent from participants.
-              </p>
-            </section>
-          )}
-
           <div class="article-back">
-            <a href="/news/" class="btn btn-butter">← Back to all news</a>
+            <a href="/news/" class="btn btn-butter">← Back to all news &amp; calls</a>
+            <a href="/" class="btn btn-paper">Back to Home</a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    {post.data.gallery && post.data.gallery.length > 0 && (
+      <section class="section-band band-butter" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="gallery-header">
+            <Stamp text="PHOTO ALBUM · CLICK ANY PHOTO TO ENLARGE" variant="brick" rotate={-1.2} />
+            <h2 id="gallery-heading">Photos from {post.data.city}</h2>
+            <p class="gallery-consent-note">
+              All photos are published with written consent from participants.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            {post.data.gallery.map((photo, idx) => (
+              <figure
+                class="gallery-card"
+                style={`--card-rot: ${idx % 3 === 0 ? -0.9 : idx % 3 === 1 ? 0.7 : -0.5}deg;`}
+              >
+                <button
+                  type="button"
+                  class="photo-trigger gallery-media"
+                  data-lightbox-src={photo.image.src}
+                  data-lightbox-alt={photo.alt}
+                  aria-label={`View full-size photo: ${photo.alt}`}
+                >
+                  <Image
+                    src={photo.image}
+                    alt={photo.alt}
+                    widths={[420, 768]}
+                    sizes="(max-width: 780px) 100vw, 360px"
+                    class="gallery-img"
+                  />
+                  <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+                </button>
+                <figcaption>{photo.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </article>
+
+  <!-- Native accessible lightbox dialog (zero external dependencies) -->
+  <dialog id="photo-lightbox" class="lightbox-dialog" aria-label="Full-size photo viewer">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <span class="lightbox-title">CREATE &amp; CARE · Photo View</span>
+        <button type="button" class="btn btn-butter lightbox-close" id="lightbox-close-btn">
+          Close ✕
+        </button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
 </BaseLayout>
 
+<script>
+  const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const capEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close-btn');
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]');
+
+  if (dialog && imgEl && capEl && closeBtn) {
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox-src') || '';
+        const alt = btn.getAttribute('data-lightbox-alt') || '';
+        imgEl.src = src;
+        imgEl.alt = alt;
+        capEl.textContent = alt;
+        dialog.showModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
 <style>
+  .article-header-inner {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
   .article-stamps {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
   }
 
   .article-card {
-    max-width: 820px;
+    max-width: 960px;
+    margin-inline: auto;
     background-color: var(--paper);
     border: var(--border-thick);
     border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 4vw, 2.75rem);
+    padding: clamp(1.25rem, 3.5vw, 2.75rem);
     box-shadow: var(--shadow-hard);
   }
 
   .article-figure {
-    margin: 0 0 1.75rem 0;
-    border: 2px solid var(--plum);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    background-color: var(--butter);
-  }
-
-  .article-figure img {
-    width: 100%;
-    height: auto;
-  }
-
-  .article-figure figcaption {
-    padding: 0.65rem 1rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--muted);
-    border-top: 2px dashed var(--plum);
-  }
-
-  .article-gallery {
-    margin-top: 2.25rem;
-    padding-top: 1.75rem;
-    border-top: 2px dashed var(--plum);
-  }
-
-  .article-gallery h2 {
-    font-size: 1.55rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.15rem;
-  }
-
-  @media (max-width: 720px) {
-    .gallery-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .gallery-item {
-    margin: 0;
-    border: 2px solid var(--plum);
-    border-radius: var(--radius-sm);
+    margin: 0 0 2rem 0;
+    border: 2.5px solid var(--plum);
+    border-radius: var(--radius-md);
     overflow: hidden;
     background-color: var(--butter);
     box-shadow: var(--shadow-hard-sm);
-    display: flex;
-    flex-direction: column;
   }
 
-  .gallery-img {
+  .photo-trigger {
+    position: relative;
+    display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    text-align: left;
+  }
+
+  .article-hero-img {
+    width: 100%;
+    height: auto;
+    max-height: 580px;
     object-fit: cover;
     display: block;
   }
 
-  .gallery-item figcaption {
-    padding: 0.6rem 0.75rem;
-    font-size: 0.84rem;
+  .zoom-badge {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    background-color: var(--paper);
+    color: var(--plum);
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--plum);
+  }
+
+  .photo-trigger:hover .zoom-badge {
+    background-color: var(--butter);
+  }
+
+  .article-figure figcaption {
+    padding: 0.85rem 1.15rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--plum);
     border-top: 2px dashed var(--plum);
-    line-height: 1.35;
+    line-height: 1.45;
   }
 
-  .gallery-consent-note {
-    margin-top: 1rem;
-    margin-bottom: 0;
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-weight: 600;
+  .article-prose {
+    max-width: 68ch;
   }
 
   .article-back {
     margin-top: 2.25rem;
     padding-top: 1.5rem;
+    border-top: 2px dashed var(--plum);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* Full-width Pastel Retro Photo Album */
+  .gallery-header {
+    max-width: 720px;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-header h2 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-consent-note {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 580px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gallery-card {
+    margin: 0;
+    background-color: var(--paper);
+    border: var(--border-thick);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    box-shadow: var(--shadow-hard);
+    transform: rotate(var(--card-rot, 0deg));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery-media {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--peach);
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .gallery-card figcaption {
+    padding: 0.8rem 0.25rem 0.2rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--plum);
+    line-height: 1.4;
+  }
+
+  /* Native Lightbox Dialog */
+  .lightbox-dialog {
+    padding: 0;
+    border: 3px solid var(--plum);
+    border-radius: var(--radius-md);
+    background-color: var(--paper);
+    color: var(--plum);
+    max-width: min(92vw, 960px);
+    max-height: 92vh;
+    box-shadow: 8px 8px 0 var(--plum);
+  }
+
+  .lightbox-dialog::backdrop {
+    background-color: rgba(59, 42, 74, 0.8);
+  }
+
+  .lightbox-frame {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+
+  .lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.15rem;
+    background-color: var(--mint);
+    border-bottom: 2.5px solid var(--plum);
+  }
+
+  .lightbox-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+
+  .lightbox-close {
+    min-height: 38px;
+    padding: 0.35rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .lightbox-img-wrap {
+    padding: 1rem;
+    background-color: var(--plum);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .lightbox-caption {
+    margin: 0;
+    padding: 0.9rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: var(--paper);
     border-top: 2px dashed var(--plum);
   }
 </style>
