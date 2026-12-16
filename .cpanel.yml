@@ -1,6 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/cp -Rf /home1/uejnbpte/createandcare/dist/. /home1/uejnbpte/public_html/
-    - /bin/chmod -R a+rX /home1/uejnbpte/public_html/
-    - for d in /home1/uejnbpte/createandcare.eu /home1/uejnbpte/www.createandcare.eu /home1/uejnbpte/public_html/createandcare.eu /home1/uejnbpte/public_html/createandcare /home1/uejnbpte/domains/createandcare.eu/public_html; do if [ -d "$d" ]; then /bin/cp -Rf /home1/uejnbpte/createandcare/dist/. "$d/"; /bin/chmod -R a+rX "$d/"; fi; done
+    - /bin/chmod -R a+rX /home1/uejnbpte/createandcare/dist/

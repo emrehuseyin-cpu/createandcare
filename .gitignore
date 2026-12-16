@@ -16,3 +16,10 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# HostGator / cPanel auto-generated server files
+.well-known/
+cgi-bin/
+error_log
+php_errorlog
+
