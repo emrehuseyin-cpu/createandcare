@@ -7,7 +7,7 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 - [x] `[PROJECT NUMBER]` — Updated to `2026-1-DE02-KA210-ADU-000450288` in `src/components/Footer.astro`.
 - [x] `[LOGO]` (×3) — Added the three partner logos (`Integrational e.V.`, `Associação Ramifica`, `Modern Gelişim Derneği`) via Astro `<Image />` in `src/components/Footer.astro`, `src/pages/about/index.astro`, and `src/pages/contact/index.astro`.
 - [x] `[INSTAGRAM]` — Linked official Instagram account (`https://www.instagram.com/createandcareeu/`) in `src/components/Footer.astro`, `src/pages/index.astro`, `src/pages/contact/index.astro`, and announced in `src/content/news/follow-us-on-instagram.md`.
-- [ ] `[FACEBOOK]` — Replace with the official project Facebook profile link in `src/components/Footer.astro` when ready.
+- [x] `[FACEBOOK]` — Removed from `src/components/Footer.astro` (using Instagram `@createandcareeu` and EPALE).
 
 ## 2. Hero & Workshop Postcards (`src/pages/index.astro`, `src/components/Arches.astro`)
 - [x] `[PHOTO SLOT]` in `src/components/Arches.astro` — Installed permanent custom Pastel Retro community-art illustration (`src/assets/hero-community-art.jpg`) inside the hero arch window.
