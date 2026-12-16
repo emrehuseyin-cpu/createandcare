@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import integrationalLogo from '../assets/partners/integrational-ev.png';
+import ramificaLogo from '../assets/partners/ramifica.png';
+import modernGelisimLogo from '../assets/partners/modern-gelisim-dernegi.png';
 ---
 
 <footer class="site-footer">
@@ -25,21 +29,45 @@
         <h2 class="footer-heading">Project Partnership</h2>
         <ul class="partner-slots">
           <li class="partner-slot">
-            <span class="logo-placeholder">[LOGO]</span>
+            <span class="partner-logo-wrap">
+              <Image
+                src={integrationalLogo}
+                alt="Integrational e.V. logo"
+                widths={[160, 200]}
+                sizes="88px"
+                class="partner-logo-img"
+              />
+            </span>
             <div>
               <strong>Integrational e.V.</strong>
               <span class="partner-place">Bonn, Germany (Coordinator)</span>
             </div>
           </li>
           <li class="partner-slot">
-            <span class="logo-placeholder">[LOGO]</span>
+            <span class="partner-logo-wrap">
+              <Image
+                src={ramificaLogo}
+                alt="Associação Ramifica logo"
+                widths={[160, 320]}
+                sizes="88px"
+                class="partner-logo-img"
+              />
+            </span>
             <div>
               <strong>Associação Ramifica</strong>
               <span class="partner-place">Funchal, Madeira, Portugal</span>
             </div>
           </li>
           <li class="partner-slot">
-            <span class="logo-placeholder">[LOGO]</span>
+            <span class="partner-logo-wrap">
+              <Image
+                src={modernGelisimLogo}
+                alt="Modern Gelişim Derneği logo"
+                widths={[180, 324]}
+                sizes="88px"
+                class="partner-logo-img"
+              />
+            </span>
             <div>
               <strong>Modern Gelişim Derneği</strong>
               <span class="partner-place">Eskişehir, Türkiye</span>
@@ -161,19 +189,25 @@
     padding: 0.55rem 0.85rem;
   }
 
-  .logo-placeholder {
+  .partner-logo-wrap {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 64px;
-    height: 38px;
-    padding-inline: 0.4rem;
-    border: 2px dashed var(--plum);
+    width: 92px;
+    height: 54px;
+    flex-shrink: 0;
+    padding: 4px 6px;
+    border: 1.5px solid var(--plum);
     border-radius: 6px;
-    background-color: var(--butter);
-    font-family: ui-monospace, monospace;
-    font-size: 0.8rem;
-    font-weight: 800;
+    background-color: #ffffff;
+  }
+
+  .partner-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
   }
 
   .partner-place {

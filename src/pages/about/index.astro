@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Stamp from '../../components/Stamp.astro';
 import Postcard from '../../components/Postcard.astro';
-import Arches from '../../components/Arches.astro';
+import integrationalLogo from '../../assets/partners/integrational-ev.png';
+import ramificaLogo from '../../assets/partners/ramifica.png';
+import modernGelisimLogo from '../../assets/partners/modern-gelisim-dernegi.png';
 ---
 
 <BaseLayout
@@ -121,7 +124,15 @@ import Arches from '../../components/Arches.astro';
 
       <div class="grid-3">
         <Postcard stamp="COORDINATOR · GERMANY" rotate={-0.8} bg="rose">
-          <div class="partner-logo-box">[LOGO] Integrational e.V.</div>
+          <div class="partner-logo-box">
+            <Image
+              src={integrationalLogo}
+              alt="Integrational e.V. logo"
+              widths={[200]}
+              sizes="180px"
+              class="partner-logo-img"
+            />
+          </div>
           <h3>Integrational e.V.</h3>
           <p class="partner-city"><strong>Bonn, Germany</strong></p>
           <p>
@@ -131,7 +142,15 @@ import Arches from '../../components/Arches.astro';
         </Postcard>
 
         <Postcard stamp="PARTNER · PORTUGAL" rotate={0.9} bg="peach">
-          <div class="partner-logo-box">[LOGO] Associação Ramifica</div>
+          <div class="partner-logo-box">
+            <Image
+              src={ramificaLogo}
+              alt="Associação Ramifica logo"
+              widths={[240, 420]}
+              sizes="180px"
+              class="partner-logo-img"
+            />
+          </div>
           <h3>Associação Ramifica</h3>
           <p class="partner-city"><strong>Funchal, Madeira, Portugal</strong></p>
           <p>
@@ -141,7 +160,15 @@ import Arches from '../../components/Arches.astro';
         </Postcard>
 
         <Postcard stamp="PARTNER · TÜRKİYE" rotate={-1} bg="mint">
-          <div class="partner-logo-box">[LOGO] Modern Gelişim Derneği</div>
+          <div class="partner-logo-box">
+            <Image
+              src={modernGelisimLogo}
+              alt="Modern Gelişim Derneği logo"
+              widths={[240, 324]}
+              sizes="180px"
+              class="partner-logo-img"
+            />
+          </div>
           <h3>Modern Gelişim Derneği</h3>
           <p class="partner-city"><strong>Eskişehir, Türkiye</strong></p>
           <p>
@@ -187,14 +214,23 @@ import Arches from '../../components/Arches.astro';
   }
 
   .partner-logo-box {
-    display: inline-block;
-    padding: 0.5rem 0.85rem;
-    border: 2px dashed var(--plum);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--plum);
     border-radius: var(--radius-sm);
-    background-color: var(--paper);
-    font-weight: 800;
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
+    background-color: #ffffff;
+    margin-bottom: 1.15rem;
+  }
+
+  .partner-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
   }
 
   .partner-city {

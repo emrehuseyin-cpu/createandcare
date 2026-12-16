@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Stamp from '../../components/Stamp.astro';
 import Postcard from '../../components/Postcard.astro';
+import integrationalLogo from '../../assets/partners/integrational-ev.png';
+import ramificaLogo from '../../assets/partners/ramifica.png';
+import modernGelisimLogo from '../../assets/partners/modern-gelisim-dernegi.png';
 ---
 
 <BaseLayout
@@ -24,6 +28,15 @@ import Postcard from '../../components/Postcard.astro';
       <h2 id="partners-contact-heading">Partner contact details</h2>
       <div class="grid-3">
         <Postcard stamp="COORDINATOR · GERMANY" rotate={-0.8} bg="rose">
+          <div class="contact-logo-box">
+            <Image
+              src={integrationalLogo}
+              alt="Integrational e.V. logo"
+              widths={[200]}
+              sizes="160px"
+              class="contact-logo-img"
+            />
+          </div>
           <h3>Integrational e.V.</h3>
           <p><strong>City:</strong> Bonn, Germany</p>
           <dl class="contact-list">
@@ -50,6 +63,15 @@ import Postcard from '../../components/Postcard.astro';
         </Postcard>
 
         <Postcard stamp="PARTNER · PORTUGAL" rotate={0.8} bg="peach">
+          <div class="contact-logo-box">
+            <Image
+              src={ramificaLogo}
+              alt="Associação Ramifica logo"
+              widths={[240, 400]}
+              sizes="160px"
+              class="contact-logo-img"
+            />
+          </div>
           <h3>Associação Ramifica</h3>
           <p><strong>City:</strong> Funchal, Madeira, Portugal</p>
           <dl class="contact-list">
@@ -76,6 +98,15 @@ import Postcard from '../../components/Postcard.astro';
         </Postcard>
 
         <Postcard stamp="PARTNER · TÜRKİYE" rotate={-0.7} bg="mint">
+          <div class="contact-logo-box">
+            <Image
+              src={modernGelisimLogo}
+              alt="Modern Gelişim Derneği logo"
+              widths={[240, 324]}
+              sizes="160px"
+              class="contact-logo-img"
+            />
+          </div>
           <h3>Modern Gelişim Derneği</h3>
           <p><strong>City:</strong> Eskişehir, Türkiye</p>
           <dl class="contact-list">
@@ -134,6 +165,26 @@ import Postcard from '../../components/Postcard.astro';
 </BaseLayout>
 
 <style>
+  .contact-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 92px;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .contact-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
   .contact-list {
     margin: 0 0 1.25rem 0;
     font-size: 0.94rem;
