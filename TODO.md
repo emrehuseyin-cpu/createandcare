@@ -3,7 +3,7 @@
 All placeholders across the website use square brackets `[LIKE THIS]` so you can find them immediately with a search. Replace each item below as the partnership confirms the final details:
 
 ## 1. Mandatory EU & Project Details (`src/components/Footer.astro`)
-- [ ] `[OFFICIAL EU EMBLEM]` — Download the official "Co-funded by the European Union" emblem following the instructions in `public/eu/README.md` and embed it in `src/components/Footer.astro`.
+- [x] `[OFFICIAL EU EMBLEM]` — Installed official `EN_Co-fundedbytheEU_RGB_POS.png` in `public/eu/` and embedded it in `src/components/Footer.astro` with protective clear-space margin and mandatory Erasmus+ disclaimer.
 - [x] `[PROJECT NUMBER]` — Updated to `2026-1-DE02-KA210-ADU-000450288` in `src/components/Footer.astro`.
 - [x] `[LOGO]` (×3) — Added the three partner logos (`Integrational e.V.`, `Associação Ramifica`, `Modern Gelişim Derneği`) via Astro `<Image />` in `src/components/Footer.astro`, `src/pages/about/index.astro`, and `src/pages/contact/index.astro`.
 - [ ] `[INSTAGRAM]` and `[FACEBOOK]` — Replace with the official project social media profile links in `src/components/Footer.astro`.

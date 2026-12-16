@@ -10,9 +10,15 @@ import modernGelisimLogo from '../assets/partners/modern-gelisim-dernegi.png';
     <div class="footer-grid">
       <!-- Left: Mandatory EU visibility -->
       <div class="footer-eu">
-        <div class="eu-emblem-slot" aria-label="Official European Union emblem placeholder">
-          <span class="eu-emblem-label">[OFFICIAL EU EMBLEM]</span>
-          <span class="eu-emblem-sub">Co-funded by the European Union (see public/eu/README.md)</span>
+        <div class="eu-emblem-box">
+          <img
+            src="/eu/EN_Co-fundedbytheEU_RGB_POS.png"
+            alt="Co-funded by the European Union"
+            width="320"
+            height="64"
+            loading="lazy"
+            class="eu-emblem-img"
+          />
         </div>
 
         <p class="eu-project-line">
@@ -129,28 +135,21 @@ import modernGelisimLogo from '../assets/partners/modern-gelisim-dernegi.png';
     }
   }
 
-  .eu-emblem-slot {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 0.9rem 1.25rem;
-    border: 2.5px dashed var(--plum);
+  .eu-emblem-box {
+    display: inline-block;
+    padding: 0.85rem 1.15rem;
+    border: 2px solid var(--plum);
     border-radius: var(--radius-sm);
-    background-color: var(--butter);
-    margin-bottom: 1rem;
+    background-color: #ffffff;
+    margin-bottom: 1.15rem;
+    max-width: 100%;
   }
 
-  .eu-emblem-label {
-    font-weight: 800;
-    font-size: 0.95rem;
-    letter-spacing: 0.04em;
-  }
-
-  .eu-emblem-sub {
-    font-size: 0.8rem;
-    color: var(--muted);
-    font-weight: 600;
+  .eu-emblem-img {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    height: auto;
   }
 
   .eu-project-line {
