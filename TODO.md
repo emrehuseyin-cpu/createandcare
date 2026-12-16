@@ -10,8 +10,8 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 
 ## 2. Hero & Workshop Postcards (`src/pages/index.astro`, `src/components/Arches.astro`)
 - [ ] `[PHOTO SLOT]` in `src/components/Arches.astro` — Replace with a consented workshop photo once available.
-- [ ] `[VENUE]` (×3) — Add the local workshop venues for Bonn (18 Jan 2027), Madeira/Funchal (19 Jan 2027), and Eskişehir (20 Jan 2027) in `src/pages/index.astro` and `src/content/events/local-workshops-january-2027.md`.
-- [ ] `[LANGUAGES]` (×3) — Add the workshop facilitation languages for Bonn, Madeira, and Eskişehir in `src/pages/index.astro` and `src/content/events/local-workshops-january-2027.md`.
+- [ ] `[VENUE]` (×3) — Add the local workshop venues for Bonn (18 May 2027), Madeira/Funchal (19 May 2027), and Eskişehir (20 May 2027) in `src/pages/index.astro` and `src/content/events/local-workshops-may-2027.md`.
+- [ ] `[LANGUAGES]` (×3) — Add the workshop facilitation languages for Bonn, Madeira, and Eskişehir in `src/pages/index.astro` and `src/content/events/local-workshops-may-2027.md`.
 - [ ] `[CITY EMAIL]` (×3) — Replace with the registration email addresses for Bonn, Madeira, and Eskişehir in `src/pages/index.astro` and `src/pages/contact/index.astro`.
 
 ## 3. Mental Health Support Services Notice (`src/pages/index.astro`, `src/pages/contact/index.astro`)
@@ -31,10 +31,11 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 ## 5. Seed News & Events Content (`src/content/`)
 - [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/news/kick-off-three-partners-one-plan.md`
 - [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/news/training-week-in-madeira.md`
-- [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/events/local-workshops-january-2027.md`
+- [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/events/training-course-madeira-february-2027.md`
+- [ ] `[TO BE WRITTEN BY PARTNERS]` in `src/content/events/local-workshops-may-2027.md`
 
 ## 6. Artsteps 3D VR Exhibition (`src/pages/gallery/index.astro`)
-- [ ] `[ARTSTEPS_EXHIBITION_ID]` — Replace with the live Artsteps exhibition ID when the VR gallery opens between November 2027 and January 2028.
+- [ ] `[ARTSTEPS_EXHIBITION_ID]` — Replace with the live Artsteps exhibition ID when the VR gallery opens in October 2027.
 
 ## 7. Legal Pages (`src/pages/imprint/`, `src/pages/privacy/`, `src/pages/accessibility/`, `src/pages/consent/`)
 - [ ] `[TO BE COMPLETED BY INTEGRATIONAL e.V.]` in `src/pages/imprint/index.astro` (street address, board representatives, email, phone, Vereinsregister VR number, editorial responsible person, partner legal details).

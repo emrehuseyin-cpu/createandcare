@@ -1,21 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Stamp from '../../components/Stamp.astro';
-import { getComputedRoadTrip } from '../../data/roadtrip';
+import Postcard from '../../components/Postcard.astro';
+import { getComputedRoadTrip, CONTINUOUS_ACTIVITIES } from '../../data/roadtrip';
 
 const stops = getComputedRoadTrip(new Date());
 ---
 
 <BaseLayout
   title="Activities & 18-Month Road Trip"
-  description="Explore all 8 project milestones of CREATE & CARE from September 2026 to February 2028 across Bonn, Madeira and Eskişehir."
+  description="Explore all 8 project milestones and continuous work packages of CREATE & CARE from September 2026 to February 2028 across Bonn, Madeira and Eskişehir."
 >
   <section class="page-hero band-peach">
     <div class="container page-hero-inner">
       <Stamp text="SEPTEMBER 2026 – FEBRUARY 2028" variant="brick" rotate={-1.5} />
       <h1>The full 18-month road trip</h1>
       <p class="lead">
-        Eight connected milestones—from training 12 adult educators in Madeira to local creative workshops, an open Methods Manual, four awareness campaigns, three city exhibitions, a 3D VR gallery and final conferences.
+        Eight connected milestones—from our November 2026 kick-off in Germany and 7-day educator training in Madeira to May 2027 local workshops, our June 2027 Methods Manual, four awareness campaigns, October 2027 exhibitions &amp; VR gallery, and November 2027 final conferences.
       </p>
     </div>
   </section>
@@ -34,8 +35,10 @@ const stops = getComputedRoadTrip(new Date());
           >
             <div class="activity-meta">
               <span class="activity-num">STOP 0{stop.number}</span>
+              <span class="activity-wp">{stop.wpId}</span>
               <span class="activity-date">{stop.dateLabel}</span>
               <span class="activity-loc">{stop.location}</span>
+              <span class="activity-lead">Lead: {stop.lead}</span>
               {stop.status === 'done' && (
                 <Stamp text="DONE" variant="dashed" fill="paper" rotate={-2} />
               )}
@@ -53,57 +56,86 @@ const stops = getComputedRoadTrip(new Date());
 
               {stop.number === 1 && (
                 <ul class="activity-details">
-                  <li>Host organisation: <strong>Integrational e.V.</strong> (Bonn, Germany)</li>
+                  <li><strong>A1.1 · 28–30 November 2026</strong> — Hosted by <strong>Integrational e.V.</strong> (Germany).</li>
                   <li>Outputs: Partnership agreement, Quality &amp; Evaluation plan, safeguarding and photo-consent workflows.</li>
                 </ul>
               )}
               {stop.number === 2 && (
                 <ul class="activity-details">
-                  <li>Host organisation: <strong>Associação Ramifica</strong> (Funchal, Madeira)</li>
+                  <li><strong>A2 · 9–15 February 2027 (7 days)</strong> — Hosted by <strong>Associação Ramifica</strong> (Funchal, Madeira) with all partners.</li>
                   <li>Participants: 12 adult educators (4 from Germany, 4 from Portugal, 4 from Türkiye).</li>
                   <li>Focus: Peer-testing drawing, storytelling, drama and music sessions with clear non-clinical safety boundaries.</li>
                 </ul>
               )}
               {stop.number === 3 && (
                 <ul class="activity-details">
-                  <li>Planned dates: <strong>Bonn (18 Jan 2027)</strong>, <strong>Madeira (19 Jan 2027)</strong>, <strong>Eskişehir (20 Jan 2027)</strong>.</li>
-                  <li>Participants: 60 adult learners aged 25+ (20 per city, at least half with fewer opportunities).</li>
-                  <li>Free of charge, no art skills required. <a href="/#cities">Reserve a place on the Home page</a>.</li>
+                  <li><strong>A3.1 Germany (Integrational e.V.):</strong> 18 May 2027 (1 day, 20 adult learners 25+).</li>
+                  <li><strong>A3.2 Madeira (Associação Ramifica):</strong> 19 May 2027 (1 day, 20 adult learners 25+).</li>
+                  <li><strong>A3.3 Türkiye / Eskişehir (Modern Gelişim Derneği):</strong> 20 May 2027 (1 day, 20 adult learners 25+).</li>
+                  <li>Free of charge, at least half with fewer opportunities, no art skills required. <a href="/#cities">Reserve a place on the Home page</a>.</li>
                 </ul>
               )}
               {stop.number === 4 && (
                 <ul class="activity-details">
-                  <li>Date: <strong>10 February 2027</strong> (Online session across all three partner cities).</li>
+                  <li><strong>A3.4 · 25 May 2027</strong> — Joint online session led by all partners.</li>
                   <li>Focus: Cross-cultural exchange where adult learners from Bonn, Madeira and Eskişehir share creative works and reflections with live translation support by facilitators.</li>
                 </ul>
               )}
               {stop.number === 5 && (
                 <ul class="activity-details">
-                  <li>Timeline: <strong>1 March – 22 April 2027</strong>.</li>
+                  <li><strong>A4 · 1–30 June 2027</strong> — Lead: <strong>Integrational e.V.</strong> + all partners (drafting, review &amp; merging).</li>
                   <li>Four chapters: Drawing &amp; Visual Expression, Storytelling, Drama &amp; Movement, Music &amp; Rhythm.</li>
                   <li>Published as a free English PDF on the <a href="/downloads/">Downloads shelf</a>.</li>
                 </ul>
               )}
               {stop.number === 6 && (
                 <ul class="activity-details">
-                  <li>Timeline: <strong>May – September 2027</strong>.</li>
-                  <li>Four coordinated local and online awareness campaigns reducing stigma around adult mental well-being and social isolation.</li>
+                  <li><strong>A-C1 · 1 July – 31 August 2027:</strong> Design &amp; content production for 4 awareness campaigns (all partners).</li>
+                  <li><strong>A-C2 · 1–30 September 2027:</strong> Local roll-out &amp; community actions across Germany, Madeira and Türkiye (all partners).</li>
                 </ul>
               )}
               {stop.number === 7 && (
                 <ul class="activity-details">
-                  <li>Timeline: <strong>October 2027 – January 2028</strong>.</li>
-                  <li>Three local physical exhibitions (running 3 weeks in each partner city) + launch of the <a href="/gallery/">Artsteps 3D VR gallery</a>.</li>
+                  <li><strong>A5 · 1–31 October 2027</strong> — All partners (VR gallery lead: <strong>Associação Ramifica</strong>).</li>
+                  <li>Three local physical exhibitions (running 3 weeks in each partner city) + production and launch of the <a href="/gallery/">Artsteps 3D VR gallery</a>.</li>
                 </ul>
               )}
               {stop.number === 8 && (
                 <ul class="activity-details">
-                  <li>Timeline: <strong>February 2028</strong>.</li>
-                  <li>Local multiplier conferences with live method demonstrations in Germany, Portugal and Türkiye, publication of pre/post evaluation results, and final project meeting hosted by <strong>Modern Gelişim Derneği</strong> in Eskişehir.</li>
+                  <li><strong>A6.2 · 1–30 November 2027:</strong> Final Conferences in Germany, Madeira and Türkiye with live method demonstrations and evaluation results (all partners).</li>
+                  <li><strong>A1.3 · 10–11 November 2027:</strong> Final Transnational Meeting in Eskişehir, Türkiye, hosted by <strong>Modern Gelişim Derneği</strong>.</li>
+                  <li>Final reporting, open dissemination and project wrap-up continue through <strong>28 February 2028</strong>.</li>
                 </ul>
               )}
             </div>
           </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Continuous Activities (A1.2 & A6.1) -->
+  <section class="section-band band-sky" aria-labelledby="continuous-heading">
+    <div class="container">
+      <div class="continuous-header">
+        <Stamp text="CONTINUOUS · SEP 2026 – FEB 2028" variant="dashed" fill="paper" rotate={-1.2} />
+        <h2 id="continuous-heading">Ongoing across all 18 months</h2>
+        <p class="lead">
+          Alongside the eight milestone stops, two continuous work packages keep the partnership coordinated and the website up to date throughout the entire project.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {CONTINUOUS_ACTIVITIES.map((item, idx) => (
+          <Postcard
+            stamp={`${item.wpId} · ${item.dateLabel}`}
+            rotate={idx % 2 === 0 ? -0.6 : 0.6}
+            bg="paper"
+          >
+            <h3>{item.title}</h3>
+            <p class="continuous-lead"><strong>Lead:</strong> {item.lead}</p>
+            <p>{item.description}</p>
+          </Postcard>
         ))}
       </div>
     </div>
@@ -119,7 +151,7 @@ const stops = getComputedRoadTrip(new Date());
 
   .activity-block {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 270px 1fr;
     gap: 2rem;
     padding: clamp(1.5rem, 3vw, 2.25rem);
     border-radius: var(--radius-md);
@@ -159,7 +191,7 @@ const stops = getComputedRoadTrip(new Date());
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.45rem;
+    gap: 0.4rem;
     border-right: 2px dashed var(--plum);
     padding-right: 1.25rem;
   }
@@ -179,6 +211,17 @@ const stops = getComputedRoadTrip(new Date());
     line-height: 1;
   }
 
+  .activity-wp {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.55rem;
+    border: 1.5px solid var(--plum);
+    border-radius: var(--radius-pill);
+    background-color: var(--paper);
+  }
+
   .activity-date {
     font-weight: 800;
     font-size: 1rem;
@@ -188,6 +231,11 @@ const stops = getComputedRoadTrip(new Date());
     font-size: 0.92rem;
     color: var(--muted);
     font-weight: 600;
+  }
+
+  .activity-lead {
+    font-size: 0.86rem;
+    font-weight: 700;
     margin-bottom: 0.35rem;
   }
 
@@ -198,5 +246,20 @@ const stops = getComputedRoadTrip(new Date());
 
   .activity-details li {
     margin-bottom: 0.4rem;
+  }
+
+  .continuous-header {
+    max-width: 740px;
+    margin-bottom: 2rem;
+  }
+
+  .continuous-header h2 {
+    margin-top: 0.75rem;
+  }
+
+  .continuous-lead {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
   }
 </style>

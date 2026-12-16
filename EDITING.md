@@ -34,14 +34,14 @@ If your news post does not have a photo, skip straight to **Step B**.
 1. Navigate to the folder: **`src`** → **`content`** → **`news`**.
 2. In the top-right corner, click **Add file** → **Create new file**.
 3. In the **Name your file...** box at the top, type a short URL-friendly name ending in `.md` (lowercase letters and hyphens only, no spaces or special accents):
-   - Example: `bonn-local-workshop-january-2027.md`
+   - Example: `bonn-local-workshop-may-2027.md`
 4. Copy and paste one of the two templates below into the big text editor box:
 
 #### Template 1: News post WITHOUT a photo
 ```markdown
 ---
 title: "Local workshop in Bonn brings 20 adults together"
-date: 2027-01-19
+date: 2027-05-19
 city: "Bonn, Germany"
 summary: "Twenty adults spent a creative day drawing postcards and sharing stories at Integrational e.V."
 consent: false
@@ -59,7 +59,7 @@ Write your full news article here! You can write normal paragraphs separated by 
 ```markdown
 ---
 title: "Local workshop in Bonn brings 20 adults together"
-date: 2027-01-19
+date: 2027-05-19
 city: "Bonn, Germany"
 summary: "Twenty adults spent a creative day drawing postcards and sharing stories at Integrational e.V."
 image: "../../assets/news/madeira-workshop-circle.jpg"
@@ -84,7 +84,7 @@ The dark plum announcement bar at the very top of every page comes from a single
 3. Update the text inside the quotation marks:
    ```yaml
    ---
-   text: "Happening now: Local workshops in Bonn, Madeira and Eskişehir, 18–20 January 2027"
+   text: "Happening now: Local workshops in Bonn, Madeira and Eskişehir, 18–20 May 2027"
    linkText: "Save your place"
    linkHref: "/#cities"
    active: true
@@ -101,11 +101,11 @@ Events live in **`src/content/events/`**.
 
 1. Open **`src`** → **`content`** → **`events`**.
 2. To edit an existing event, click the file and click the **pencil icon**.
-3. To add a new event, click **Add file** → **Create new file**, name it something like `multicultural-online-hub-feb-2027.md`, and paste:
+3. To add a new event, click **Add file** → **Create new file**, name it something like `multicultural-online-hub-may-2027.md`, and paste:
    ```markdown
    ---
-   title: "Multicultural Online Hub: Bonn · Madeira · Eskişehir"
-   date: 2027-02-10
+   title: "Multicultural Online Adult Hub: Bonn · Madeira · Eskişehir"
+   date: 2027-05-25
    city: "Online (3 countries)"
    summary: "Participants from all three local workshops meet online to share creative works and stories."
    consent: false
@@ -119,12 +119,12 @@ Events live in **`src/content/events/`**.
 
 ## 5. How to Publish a Download File (Methods Manual, Campaign Pack, Templates)
 
-When a PDF or ZIP file is ready to publish (for example, the Methods Manual in April 2027):
+When a PDF or ZIP file is ready to publish (for example, the Methods Manual in June 2027):
 
 1. Upload your PDF/ZIP file into the **`public/downloads/`** folder on GitHub (create the `downloads` folder inside `public/` by naming a file `downloads/methods-manual-en.pdf`).
 2. Open **`src/pages/downloads/index.astro`** and click the **pencil icon**.
 3. Find the item in the `downloads` list at the top of the file:
-   - Change `status: 'Coming April 2027'` to `status: 'Available now (PDF, 4.2 MB)'`.
+   - Change `status: 'Coming June 2027'` to `status: 'Available now (PDF, 4.2 MB)'`.
    - Change `fileUrl: null` to `fileUrl: '/downloads/methods-manual-en.pdf'`.
 4. Also update the status label in the "The shelf" section of **`src/pages/index.astro`** if needed.
 5. Click **Commit changes...** → **Commit changes**.

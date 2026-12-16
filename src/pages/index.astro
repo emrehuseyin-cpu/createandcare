@@ -13,10 +13,13 @@ const allNews = (await getCollection('news')).sort(
 );
 const latestNews = allNews.slice(0, 2);
 
+const now = new Date();
 const allEvents = (await getCollection('events')).sort(
   (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
 );
-const nextEvent = allEvents[0];
+const nextEvent =
+  allEvents.find((ev) => (ev.data.endDate || ev.data.date).valueOf() >= now.valueOf()) ||
+  allEvents[allEvents.length - 1];
 
 function formatDate(d: Date) {
   return d.toLocaleDateString('en-GB', {
@@ -108,9 +111,9 @@ function formatDate(d: Date) {
           </p>
           <h4 class="dates-heading">Your next three dates:</h4>
           <ul class="dates-list">
-            <li><strong>January 2027:</strong> One-day workshop near you (Bonn, Madeira or Eskişehir)</li>
-            <li><strong>10 February 2027:</strong> Online hub with all three countries</li>
-            <li><strong>Autumn 2027:</strong> Your work in a local exhibition if you want</li>
+            <li><strong>18–20 May 2027:</strong> One-day workshop near you (Bonn 18 May, Madeira 19 May, Eskişehir 20 May)</li>
+            <li><strong>25 May 2027:</strong> Multicultural online adult hub with all three countries</li>
+            <li><strong>October 2027:</strong> Your work in a local 3-week exhibition &amp; VR gallery if you want</li>
           </ul>
           <a href="#cities" class="btn">Pick my city</a>
         </div>
@@ -124,9 +127,9 @@ function formatDate(d: Date) {
           </p>
           <h4 class="dates-heading">Your next three dates:</h4>
           <ul class="dates-list">
-            <li><strong>April 2027:</strong> Methods Manual, free PDF in English</li>
-            <li><strong>May–September 2027:</strong> Four campaign packs</li>
-            <li><strong>February 2028:</strong> Live method demos at the final events</li>
+            <li><strong>June 2027:</strong> Methods Manual (4 chapters), free PDF in English</li>
+            <li><strong>July–September 2027:</strong> Four awareness campaign packs (design Jul–Aug, roll-out Sep)</li>
+            <li><strong>November 2027:</strong> Live method demos at the final conferences</li>
           </ul>
           <a href="/downloads/" class="btn">See the downloads</a>
         </div>
@@ -140,9 +143,9 @@ function formatDate(d: Date) {
           </p>
           <h4 class="dates-heading">Your next three dates:</h4>
           <ul class="dates-list">
-            <li><strong>Now:</strong> Refer adults to the January workshops</li>
-            <li><strong>October 2027 – January 2028:</strong> Three-week exhibitions in each city</li>
-            <li><strong>February 2028:</strong> Results at the final conference</li>
+            <li><strong>Now:</strong> Refer adults to the May 2027 local workshops</li>
+            <li><strong>October 2027:</strong> Three-week exhibitions in each city + VR gallery</li>
+            <li><strong>November 2027:</strong> Results at the final conferences</li>
           </ul>
           <a href="/contact/" class="btn">Talk to your local partner</a>
         </div>
@@ -206,7 +209,7 @@ function formatDate(d: Date) {
             ]}
           >
             <div class="roadtrip-top">
-              <span class="stop-number" aria-hidden="true">0{stop.number}</span>
+              <span class="stop-number" aria-hidden="true">0{stop.number} <small class="wp-code">{stop.wpId}</small></span>
               {stop.status === 'done' && (
                 <span class="status-badge badge--done">Done</span>
               )}
@@ -230,7 +233,7 @@ function formatDate(d: Date) {
   <section class="section-band band-sky" id="cities" aria-labelledby="cities-heading">
     <div class="container">
       <div class="section-header">
-        <Stamp text="JANUARY 2027 WORKSHOPS" variant="brick" rotate={-2} />
+        <Stamp text="MAY 2027 WORKSHOPS" variant="brick" rotate={-2} />
         <h2 id="cities-heading">Three postcards, pick yours</h2>
         <p class="lead">
           <strong>Planned dates. 20 places per city, free, adults 25+.</strong>
@@ -238,13 +241,13 @@ function formatDate(d: Date) {
       </div>
 
       <div class="grid-3">
-        <Postcard stamp="18 JAN 2027 · BONN" rotate={-1.2}>
+        <Postcard stamp="18 MAY 2027 · BONN" rotate={-1.2}>
           <h3>Bonn, Germany</h3>
           <p class="city-partner">Hosted by <strong>Integrational e.V.</strong></p>
           <dl class="city-meta">
             <div>
               <dt>Planned date:</dt>
-              <dd>18 January 2027</dd>
+              <dd>18 May 2027</dd>
             </div>
             <div>
               <dt>Venue:</dt>
@@ -262,13 +265,13 @@ function formatDate(d: Date) {
           </div>
         </Postcard>
 
-        <Postcard stamp="19 JAN 2027 · MADEIRA" rotate={1}>
+        <Postcard stamp="19 MAY 2027 · MADEIRA" rotate={1}>
           <h3>Madeira / Funchal, Portugal</h3>
           <p class="city-partner">Hosted by <strong>Associação Ramifica</strong></p>
           <dl class="city-meta">
             <div>
               <dt>Planned date:</dt>
-              <dd>19 January 2027</dd>
+              <dd>19 May 2027</dd>
             </div>
             <div>
               <dt>Venue:</dt>
@@ -286,13 +289,13 @@ function formatDate(d: Date) {
           </div>
         </Postcard>
 
-        <Postcard stamp="20 JAN 2027 · ESKİŞEHİR" rotate={-0.8}>
+        <Postcard stamp="20 MAY 2027 · ESKİŞEHİR" rotate={-0.8}>
           <h3>Eskişehir, Türkiye</h3>
           <p class="city-partner">Hosted by <strong>Modern Gelişim Derneği</strong></p>
           <dl class="city-meta">
             <div>
               <dt>Planned date:</dt>
-              <dd>20 January 2027</dd>
+              <dd>20 May 2027</dd>
             </div>
             <div>
               <dt>Venue:</dt>
@@ -328,7 +331,7 @@ function formatDate(d: Date) {
         <article class="book-spine spine--rose">
           <div class="spine-top">
             <span class="spine-vol">VOL. 01 · PDF</span>
-            <Stamp text="Coming April 2027" variant="dashed" fill="paper" rotate={1.5} />
+            <Stamp text="Coming June 2027" variant="dashed" fill="paper" rotate={1.5} />
           </div>
           <h3>Methods Manual</h3>
           <p>
@@ -340,7 +343,7 @@ function formatDate(d: Date) {
         <article class="book-spine spine--butter">
           <div class="spine-top">
             <span class="spine-vol">VOL. 02 · ZIP / PDF</span>
-            <Stamp text="Coming May–Sep 2027" variant="dashed" fill="paper" rotate={-1.5} />
+            <Stamp text="Coming Jul–Sep 2027" variant="dashed" fill="paper" rotate={-1.5} />
           </div>
           <h3>Campaign packs</h3>
           <p>
@@ -352,7 +355,7 @@ function formatDate(d: Date) {
         <article class="book-spine spine--mint">
           <div class="spine-top">
             <span class="spine-vol">VOL. 03 · TEMPLATES</span>
-            <Stamp text="Coming April 2027" variant="dashed" fill="paper" rotate={1} />
+            <Stamp text="Coming June 2027" variant="dashed" fill="paper" rotate={1} />
           </div>
           <h3>Session templates</h3>
           <p>
@@ -375,7 +378,7 @@ function formatDate(d: Date) {
         <Stamp text="3D EXHIBITION ON ARTSTEPS" variant="brick" rotate={-2} />
         <h2 id="vr-heading">Walk through the VR gallery</h2>
         <p class="lead">
-          Opening between <strong>November 2027 and January 2028</strong> alongside our three-week physical exhibitions in Bonn, Madeira and Eskişehir.
+          Opening in <strong>October 2027</strong> alongside our three-week physical exhibitions in Bonn, Madeira and Eskişehir (VR lead: Associação Ramifica).
         </p>
       </div>
 
@@ -442,7 +445,7 @@ function formatDate(d: Date) {
       </div>
 
       <p class="promise-footnote">
-        Results are measured with pre/post surveys, reflection logs and focus groups across all three partner countries, and will be published openly on this website in <strong>February 2028</strong>.
+        Results are measured with pre/post surveys, reflection logs and focus groups across all three partner countries, presented at our <strong>November 2027</strong> final conferences and published openly through <strong>February 2028</strong>.
       </p>
     </div>
   </section>
@@ -784,6 +787,17 @@ function formatDate(d: Date) {
   .stop-number {
     font-family: var(--font-display);
     font-size: 1.5rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .wp-code {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--muted);
   }
 
   .status-badge {
