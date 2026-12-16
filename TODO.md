@@ -4,7 +4,7 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 
 ## 1. Mandatory EU & Project Details (`src/components/Footer.astro`)
 - [ ] `[OFFICIAL EU EMBLEM]` — Download the official "Co-funded by the European Union" emblem following the instructions in `public/eu/README.md` and embed it in `src/components/Footer.astro`.
-- [ ] `[PROJECT NUMBER]` — Replace with the official Erasmus+ KA210-ADU grant agreement number (e.g., `2026-1-DE02-KA210-ADU-000XXXXXX`) in `src/components/Footer.astro`.
+- [x] `[PROJECT NUMBER]` — Updated to `2026-1-DE02-KA210-ADU-000450288` in `src/components/Footer.astro`.
 - [ ] `[LOGO]` (×3) — Add the three partner logos (`Integrational e.V.`, `Associação Ramifica`, `Modern Gelişim Derneği`) in `src/components/Footer.astro` and `src/pages/about/index.astro`.
 - [ ] `[INSTAGRAM]` and `[FACEBOOK]` — Replace with the official project social media profile links in `src/components/Footer.astro`.
 
