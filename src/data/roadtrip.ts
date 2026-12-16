@@ -57,12 +57,12 @@ export const ROAD_TRIP_STOPS: RoadTripStop[] = [
     wpId: 'A2',
     title: 'Training Course in Madeira (7 days)',
     lead: 'Associação Ramifica (host) + all partners',
-    dateLabel: '9–15 Feb 2027',
+    dateLabel: '21–27 Feb 2027',
     location: 'Funchal, Madeira (Portugal)',
     description:
       '12 adult educators (4 per country) spend 7 days in Madeira practising and co-designing safe, non-clinical creative workshops using drawing, storytelling, drama and music.',
-    startDate: '2027-02-09',
-    endDate: '2027-02-15',
+    startDate: '2027-02-21',
+    endDate: '2027-02-27',
     pastel: 'peach',
   },
   {
