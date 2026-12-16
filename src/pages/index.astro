@@ -6,7 +6,7 @@ import Arches from '../components/Arches.astro';
 import Stamp from '../components/Stamp.astro';
 import Postcard from '../components/Postcard.astro';
 import { getComputedRoadTrip } from '../data/roadtrip';
-import heroKickOffPhoto from '../assets/news/bonn-kick-off-table.jpg';
+import heroCommunityArt from '../assets/hero-community-art.jpg';
 
 const roadTripStops = getComputedRoadTrip(new Date());
 
@@ -64,9 +64,8 @@ function formatDate(d: Date) {
       <div class="hero-visual">
         <Arches
           variant="hero"
-          photo={heroKickOffPhoto}
-          photoAlt="CREATE & CARE partners from Bonn, Madeira and Eskişehir working together at the Kick-Off meeting in Bonn"
-          photoCaption="Kick-Off in Bonn · Nov 2026"
+          photo={heroCommunityArt}
+          photoAlt="Pastel retro illustration of diverse adults aged 25 to 60 gathered around a sunlit community table sketching postcards, painting watercolors, sharing stories and enjoying music and tea together"
         />
       </div>
     </div>

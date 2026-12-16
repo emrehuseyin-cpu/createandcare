@@ -9,7 +9,7 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 - [ ] `[INSTAGRAM]` and `[FACEBOOK]` — Replace with the official project social media profile links in `src/components/Footer.astro`.
 
 ## 2. Hero & Workshop Postcards (`src/pages/index.astro`, `src/components/Arches.astro`)
-- [x] `[PHOTO SLOT]` in `src/components/Arches.astro` — Added consented Kick-Off in Bonn photo (`src/assets/news/bonn-kick-off-table.jpg`) into the hero arch window.
+- [x] `[PHOTO SLOT]` in `src/components/Arches.astro` — Installed permanent custom Pastel Retro community-art illustration (`src/assets/hero-community-art.jpg`) inside the hero arch window.
 - [ ] `[VENUE]` (×3) — Add the local workshop venues for Bonn (18 May 2027), Madeira/Funchal (19 May 2027), and Eskişehir (20 May 2027) in `src/pages/index.astro` and `src/content/events/local-workshops-may-2027.md`.
 - [ ] `[LANGUAGES]` (×3) — Add the workshop facilitation languages for Bonn, Madeira, and Eskişehir in `src/pages/index.astro` and `src/content/events/local-workshops-may-2027.md`.
 - [x] `[CITY EMAIL]` (×3) — Updated registration and enquiry email addresses for Bonn (`integrationalev@gmail.com`), Madeira (`associacaoramifica@gmail.com`), and Eskişehir (`projects@moderngelisim.org.tr`) in `src/pages/index.astro` and `src/pages/contact/index.astro`.
