@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arches from '../components/Arches.astro';
 import Stamp from '../components/Stamp.astro';
 import Postcard from '../components/Postcard.astro';
 import { getComputedRoadTrip } from '../data/roadtrip';
+import heroKickOffPhoto from '../assets/news/bonn-kick-off-table.jpg';
 
 const roadTripStops = getComputedRoadTrip(new Date());
 
@@ -53,7 +55,12 @@ function formatDate(d: Date) {
       </div>
 
       <div class="hero-visual">
-        <Arches variant="hero" photoCaption="Consented workshop photo slot" />
+        <Arches
+          variant="hero"
+          photo={heroKickOffPhoto}
+          photoAlt="CREATE & CARE partners from Bonn, Madeira and Eskişehir working together at the Kick-Off meeting in Bonn"
+          photoCaption="Kick-Off in Bonn · Nov 2026"
+        />
       </div>
     </div>
   </section>
@@ -464,6 +471,16 @@ function formatDate(d: Date) {
             stamp={`${formatDate(post.data.date)} · ${post.data.city}`}
             rotate={idx % 2 === 0 ? -0.8 : 0.9}
           >
+            {post.data.image && (
+              <div class="home-news-thumb">
+                <Image
+                  src={post.data.image}
+                  alt={post.data.imageAlt || post.data.title}
+                  widths={[360, 640]}
+                  sizes="(max-width: 960px) 100vw, 340px"
+                />
+              </div>
+            )}
             <span class="card-kicker">News</span>
             <h3>
               <a href={`/news/${post.slug}/`}>{post.data.title}</a>
@@ -989,6 +1006,20 @@ function formatDate(d: Date) {
   }
 
   /* Section 11: News & events */
+  .home-news-thumb {
+    margin-bottom: 0.9rem;
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .home-news-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
   .card-kicker {
     display: inline-block;
     font-size: 0.78rem;

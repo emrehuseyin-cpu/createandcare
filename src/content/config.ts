@@ -11,13 +11,26 @@ const newsCollection = defineCollection({
         summary: z.string(),
         image: image().optional(),
         imageAlt: z.string().optional(),
+        gallery: z
+          .array(
+            z.object({
+              image: image(),
+              alt: z.string(),
+            })
+          )
+          .optional(),
         consent: z.boolean().default(false),
       })
-      .refine((data) => !data.image || data.consent === true, {
-        message:
-          'PHOTO CONSENT RULE VIOLATION: News posts with an image MUST have `consent: true` in frontmatter confirming written photo consent.',
-        path: ['consent'],
-      }),
+      .refine(
+        (data) =>
+          (!data.image && !(data.gallery && data.gallery.length > 0)) ||
+          data.consent === true,
+        {
+          message:
+            'PHOTO CONSENT RULE VIOLATION: News posts with images MUST have `consent: true` in frontmatter confirming written photo consent.',
+          path: ['consent'],
+        }
+      ),
 });
 
 const eventsCollection = defineCollection({
