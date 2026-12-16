@@ -68,11 +68,6 @@ const categoryLabels: Record<string, string> = {
                 />
                 <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
               </button>
-              {post.data.imageAlt && (
-                <figcaption>
-                  {post.data.imageAlt} · Published with written participant consent.
-                </figcaption>
-              )}
             </figure>
           )}
 
@@ -94,9 +89,6 @@ const categoryLabels: Record<string, string> = {
           <div class="gallery-header">
             <Stamp text="PHOTO ALBUM · CLICK ANY PHOTO TO ENLARGE" variant="brick" rotate={-1.2} />
             <h2 id="gallery-heading">Photos from {post.data.city}</h2>
-            <p class="gallery-consent-note">
-              All photos are published with written consent from participants.
-            </p>
           </div>
 
           <div class="gallery-grid">
@@ -121,7 +113,6 @@ const categoryLabels: Record<string, string> = {
                   />
                   <span class="zoom-badge" aria-hidden="true">Enlarge</span>
                 </button>
-                <figcaption>{photo.alt}</figcaption>
               </figure>
             ))}
           </div>
@@ -142,7 +133,6 @@ const categoryLabels: Record<string, string> = {
       <div class="lightbox-img-wrap">
         <img id="lightbox-img" src="" alt="" />
       </div>
-      <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
   </dialog>
 </BaseLayout>
@@ -150,18 +140,16 @@ const categoryLabels: Record<string, string> = {
 <script>
   const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
   const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
-  const capEl = document.getElementById('lightbox-caption');
   const closeBtn = document.getElementById('lightbox-close-btn');
   const triggers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]');
 
-  if (dialog && imgEl && capEl && closeBtn) {
+  if (dialog && imgEl && closeBtn) {
     triggers.forEach((btn) => {
       btn.addEventListener('click', () => {
         const src = btn.getAttribute('data-lightbox-src') || '';
         const alt = btn.getAttribute('data-lightbox-alt') || '';
         imgEl.src = src;
         imgEl.alt = alt;
-        capEl.textContent = alt;
         dialog.showModal();
       });
     });
