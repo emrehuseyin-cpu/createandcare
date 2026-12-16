@@ -18,6 +18,7 @@ pnpm-debug.log*
 .DS_Store
 
 # HostGator / cPanel auto-generated server files
+/.htaccess
 .well-known/
 cgi-bin/
 error_log
