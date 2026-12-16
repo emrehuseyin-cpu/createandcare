@@ -1,15 +1,48 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Stamp from '../../components/Stamp.astro';
 import Postcard from '../../components/Postcard.astro';
 import { getComputedRoadTrip, CONTINUOUS_ACTIVITIES } from '../../data/roadtrip';
 
+import bonnTeam from '../../assets/news/bonn-kick-off-team.jpg';
+import bonnPlanning from '../../assets/news/bonn-kick-off-planning.jpg';
+import bonnLaptops from '../../assets/news/bonn-kick-off-laptops.jpg';
+import bonnTable from '../../assets/news/bonn-kick-off-table.jpg';
+
 const stops = getComputedRoadTrip(new Date());
+
+const activityPhotoAlbums = [
+  {
+    id: 'album-stop-1',
+    wpId: 'A1.1',
+    title: 'Kick-Off Meeting in Bonn, Germany',
+    dateLabel: '28–30 November 2026',
+    photos: [
+      {
+        image: bonnTeam,
+        alt: 'CREATE & CARE partner teams gathered together at the Kick-Off meeting in Bonn',
+      },
+      {
+        image: bonnPlanning,
+        alt: 'Partners reviewing the project roadmap together during the Bonn Kick-Off meeting',
+      },
+      {
+        image: bonnLaptops,
+        alt: 'Partner representatives collaborating on project plans in Bonn',
+      },
+      {
+        image: bonnTable,
+        alt: 'Team discussion across the table at the Bonn Kick-Off meeting',
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Activities & 18-Month Road Trip"
-  description="Explore all 8 project milestones and continuous work packages of CREATE & CARE from September 2026 to February 2028 across Bonn, Madeira and Eskişehir."
+  description="Explore all 8 project milestones, activity photos and continuous work packages of CREATE & CARE from September 2026 to February 2028 across Bonn, Madeira and Eskişehir."
 >
   <section class="page-hero band-peach">
     <div class="container page-hero-inner">
@@ -18,6 +51,9 @@ const stops = getComputedRoadTrip(new Date());
       <p class="lead">
         Eight connected milestones—from our November 2026 kick-off in Germany and 7-day educator training in Madeira to May 2027 local workshops, our June 2027 Methods Manual, four awareness campaigns, October 2027 exhibitions &amp; VR gallery, and November 2027 final conferences.
       </p>
+      <div class="hero-quick-actions">
+        <a href="#activity-photos" class="btn">View activity photos ↓</a>
+      </div>
     </div>
   </section>
 
@@ -58,6 +94,7 @@ const stops = getComputedRoadTrip(new Date());
                 <ul class="activity-details">
                   <li><strong>A1.1 · 28–30 November 2026</strong> — Hosted by <strong>Integrational e.V.</strong> (Germany).</li>
                   <li>Outputs: Partnership agreement, Quality &amp; Evaluation plan, safeguarding and photo-consent workflows.</li>
+                  <li><a href="#album-stop-1"><strong>See photos from the Bonn Kick-Off ↓</strong></a></li>
                 </ul>
               )}
               {stop.number === 2 && (
@@ -114,6 +151,70 @@ const stops = getComputedRoadTrip(new Date());
     </div>
   </section>
 
+  <!-- Activity Photos Section -->
+  <section class="section-band band-butter" id="activity-photos" aria-labelledby="photos-heading">
+    <div class="container">
+      <div class="photos-header">
+        <Stamp text="PHOTO ALBUM · CLICK ANY PHOTO TO ENLARGE" variant="brick" rotate={-1.4} />
+        <h2 id="photos-heading">Photos from our activities</h2>
+        <p class="lead">
+          Moments from our transnational meetings, training weeks, local workshops and exhibitions across Germany, Portugal and Türkiye.
+        </p>
+      </div>
+
+      <div class="albums-stack">
+        {activityPhotoAlbums.map((album) => (
+          <div class="album-group" id={album.id}>
+            <div class="album-heading-row">
+              <div>
+                <span class="album-wp-tag">{album.wpId} · {album.dateLabel}</span>
+                <h3>{album.title}</h3>
+              </div>
+              <a href="/news/kick-off-three-partners-one-plan/" class="btn btn-paper">
+                Read the Kick-Off story →
+              </a>
+            </div>
+
+            <div class="album-grid">
+              {album.photos.map((photo, idx) => (
+                <figure
+                  class="album-card"
+                  style={`--card-rot: ${idx % 2 === 0 ? -0.8 : 0.7}deg;`}
+                >
+                  <button
+                    type="button"
+                    class="photo-trigger album-media"
+                    data-lightbox-src={photo.image.src}
+                    data-lightbox-alt={photo.alt}
+                    aria-label={`View full-size photo: ${photo.alt}`}
+                  >
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      widths={[360, 640]}
+                      sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 270px"
+                      class="album-img"
+                    />
+                    <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+                  </button>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="upcoming-albums-strip">
+        <span class="upcoming-label">More photo albums coming as the road trip continues:</span>
+        <div class="upcoming-stamps">
+          <Stamp text="A2 · MADEIRA TRAINING · FEB 2027" variant="dashed" fill="paper" rotate={-1} />
+          <Stamp text="A3 · LOCAL WORKSHOPS · MAY 2027" variant="dashed" fill="mint" rotate={1} />
+          <Stamp text="A5 · EXHIBITIONS · OCT 2027" variant="dashed" fill="rose" rotate={-0.6} />
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Continuous Activities (A1.2 & A6.1) -->
   <section class="section-band band-sky" aria-labelledby="continuous-heading">
     <div class="container">
@@ -140,9 +241,50 @@ const stops = getComputedRoadTrip(new Date());
       </div>
     </div>
   </section>
+
+  <!-- Native accessible lightbox dialog -->
+  <dialog id="activity-lightbox" class="lightbox-dialog" aria-label="Full-size activity photo viewer">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <span class="lightbox-title">CREATE &amp; CARE · Activity Photo</span>
+        <button type="button" class="btn btn-butter lightbox-close" id="activity-lightbox-close">
+          Close ✕
+        </button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="activity-lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </dialog>
 </BaseLayout>
 
+<script>
+  const dialog = document.getElementById('activity-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('activity-lightbox-img') as HTMLImageElement | null;
+  const closeBtn = document.getElementById('activity-lightbox-close');
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]');
+
+  if (dialog && imgEl && closeBtn) {
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        imgEl.src = btn.getAttribute('data-lightbox-src') || '';
+        imgEl.alt = btn.getAttribute('data-lightbox-alt') || '';
+        dialog.showModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
 <style>
+  .hero-quick-actions {
+    margin-top: 1.5rem;
+  }
+
   .activities-stack {
     display: flex;
     flex-direction: column;
@@ -248,6 +390,142 @@ const stops = getComputedRoadTrip(new Date());
     margin-bottom: 0.4rem;
   }
 
+  /* Activity Photos Section */
+  .photos-header {
+    max-width: 760px;
+    margin-bottom: 2.25rem;
+  }
+
+  .photos-header h2 {
+    margin-top: 0.75rem;
+  }
+
+  .albums-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .album-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .album-heading-row h3 {
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+  }
+
+  .album-wp-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-pill);
+    background-color: var(--paper);
+  }
+
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  @media (max-width: 980px) {
+    .album-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .album-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .album-card {
+    margin: 0;
+    background-color: var(--paper);
+    border: var(--border-thick);
+    border-radius: var(--radius-md);
+    padding: 0.65rem;
+    box-shadow: var(--shadow-hard);
+    transform: rotate(var(--card-rot, 0deg));
+  }
+
+  .photo-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .album-media {
+    aspect-ratio: 4 / 5;
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--peach);
+  }
+
+  .album-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .zoom-badge {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    background-color: var(--paper);
+    color: var(--plum);
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--plum);
+  }
+
+  .photo-trigger:hover .zoom-badge {
+    background-color: var(--butter);
+  }
+
+  .upcoming-albums-strip {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 2px dashed var(--plum);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .upcoming-label {
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .upcoming-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Continuous Section */
   .continuous-header {
     max-width: 740px;
     margin-bottom: 2rem;
@@ -261,5 +539,65 @@ const stops = getComputedRoadTrip(new Date());
     color: var(--muted);
     font-size: 0.95rem;
     margin-bottom: 0.75rem;
+  }
+
+  /* Lightbox Dialog */
+  .lightbox-dialog {
+    padding: 0;
+    border: 3px solid var(--plum);
+    border-radius: var(--radius-md);
+    background-color: var(--paper);
+    color: var(--plum);
+    max-width: min(92vw, 960px);
+    max-height: 92vh;
+    box-shadow: 8px 8px 0 var(--plum);
+  }
+
+  .lightbox-dialog::backdrop {
+    background-color: rgba(59, 42, 74, 0.8);
+  }
+
+  .lightbox-frame {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+
+  .lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.15rem;
+    background-color: var(--mint);
+    border-bottom: 2.5px solid var(--plum);
+  }
+
+  .lightbox-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+
+  .lightbox-close {
+    min-height: 38px;
+    padding: 0.35rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .lightbox-img-wrap {
+    padding: 1rem;
+    background-color: var(--plum);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
   }
 </style>
