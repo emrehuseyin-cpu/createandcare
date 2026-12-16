@@ -8,6 +8,7 @@ const newsCollection = defineCollection({
         title: z.string(),
         date: z.coerce.date(),
         city: z.string(),
+        category: z.enum(['news', 'call', 'update']).default('news'),
         summary: z.string(),
         image: image().optional(),
         imageAlt: z.string().optional(),

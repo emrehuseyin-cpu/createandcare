@@ -13,6 +13,12 @@ const events = (await getCollection('events')).sort(
   (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
 );
 
+const categoryLabels: Record<string, string> = {
+  news: 'News',
+  call: 'Open Call',
+  update: 'Update',
+};
+
 function formatDate(d: Date) {
   return d.toLocaleDateString('en-GB', {
     day: 'numeric',
@@ -28,10 +34,10 @@ function formatDate(d: Date) {
 >
   <section class="page-hero band-mint">
     <div class="container page-hero-inner">
-      <Stamp text="PROJECT LOGBOOK · NEWEST FIRST" variant="brick" rotate={-1.5} />
-      <h1>News &amp; events</h1>
+      <Stamp text="UPDATES · NEWS · OPEN CALLS" variant="brick" rotate={-1.5} />
+      <h1>News, updates &amp; open calls</h1>
       <p class="lead">
-        Dispatches from our training week, local creative workshops, awareness campaigns and exhibitions in Germany, Portugal and Türkiye.
+        Dispatches from our kick-off, training week, open calls for adult learners, awareness campaigns and exhibitions in Germany, Portugal and Türkiye.
       </p>
       <p>
         <a href="/events/" class="btn btn-paper">View dedicated Events calendar →</a>
@@ -41,7 +47,7 @@ function formatDate(d: Date) {
 
   <section class="section-band band-paper" aria-labelledby="news-list-heading">
     <div class="container">
-      <h2 id="news-list-heading">Latest news posts</h2>
+      <h2 id="news-list-heading">Latest posts &amp; calls</h2>
       <div class="grid-2">
         {newsPosts.map((post, idx) => (
           <Postcard
@@ -58,6 +64,9 @@ function formatDate(d: Date) {
                 />
               </div>
             )}
+            <span class:list={['news-cat-pill', post.data.category === 'call' && 'is-call']}>
+              {categoryLabels[post.data.category] || 'News'}
+            </span>
             <h3>
               <a href={`/news/${post.slug}/`}>{post.data.title}</a>
             </h3>
@@ -94,6 +103,26 @@ function formatDate(d: Date) {
 </BaseLayout>
 
 <style>
+  .news-cat-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background-color: var(--butter);
+    color: var(--plum);
+    border: 1.5px solid var(--plum);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .news-cat-pill.is-call {
+    background-color: var(--brick);
+    color: var(--paper);
+  }
+
   .news-thumb {
     margin-bottom: 1rem;
     border: 2px solid var(--plum);

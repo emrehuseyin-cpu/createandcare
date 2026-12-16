@@ -19,9 +19,15 @@ const now = new Date();
 const allEvents = (await getCollection('events')).sort(
   (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
 );
-const nextEvent =
-  allEvents.find((ev) => (ev.data.endDate || ev.data.date).valueOf() >= now.valueOf()) ||
-  allEvents[allEvents.length - 1];
+const upcomingEvents = allEvents
+  .filter((ev) => (ev.data.endDate || ev.data.date).valueOf() >= now.valueOf())
+  .slice(0, 3);
+
+const categoryLabels: Record<string, string> = {
+  news: 'News',
+  call: 'Open Call',
+  update: 'Update',
+};
 
 function formatDate(d: Date) {
   return d.toLocaleDateString('en-GB', {
@@ -49,8 +55,9 @@ function formatDate(d: Date) {
           CREATE &amp; CARE uses drawing, stories, drama and music to help adults talk about how they feel, find their people and take part in local life — in <strong>Bonn</strong>, <strong>Madeira</strong> and <strong>Eskişehir</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#cities" class="btn">Pick your city</a>
-          <a href="/activities/" class="btn btn-butter">See the 18-month road trip</a>
+          <a href="#latest-updates" class="btn">News &amp; open calls</a>
+          <a href="#cities" class="btn btn-butter">Pick your city</a>
+          <a href="/activities/" class="btn btn-paper">18-month road trip</a>
         </div>
       </div>
 
@@ -61,6 +68,80 @@ function formatDate(d: Date) {
           photoAlt="CREATE & CARE partners from Bonn, Madeira and Eskişehir working together at the Kick-Off meeting in Bonn"
           photoCaption="Kick-Off in Bonn · Nov 2026"
         />
+      </div>
+    </div>
+  </section>
+
+  <!-- News, Updates & Open Calls (prominent right below Hero) -->
+  <section class="section-band band-mint" id="latest-updates" aria-labelledby="news-events-heading">
+    <div class="container">
+      <div class="updates-top-row">
+        <div class="updates-heading-block">
+          <Stamp text="UPDATES · NEWS · OPEN CALLS" variant="brick" rotate={-1.5} />
+          <h2 id="news-events-heading">News, updates &amp; open calls</h2>
+          <p class="lead">
+            Follow what is happening across Bonn, Madeira and Eskişehir — recent milestones, open calls to take part and upcoming events.
+          </p>
+        </div>
+        <div class="updates-quick-links">
+          <a href="/news/" class="btn btn-paper">All news &amp; calls →</a>
+          <a href="/events/" class="btn btn-butter">Events calendar</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {latestNews.map((post, idx) => (
+          <Postcard
+            stamp={`${formatDate(post.data.date)} · ${post.data.city}`}
+            rotate={idx % 2 === 0 ? -0.7 : 0.7}
+          >
+            {post.data.image && (
+              <div class="home-news-thumb">
+                <Image
+                  src={post.data.image}
+                  alt={post.data.imageAlt || post.data.title}
+                  widths={[360, 640]}
+                  sizes="(max-width: 960px) 100vw, 340px"
+                />
+              </div>
+            )}
+            <span class:list={['card-kicker', post.data.category === 'call' && 'kicker--call']}>
+              {categoryLabels[post.data.category] || 'News'}
+            </span>
+            <h3>
+              <a href={`/news/${post.slug}/`}>{post.data.title}</a>
+            </h3>
+            <p>{post.data.summary}</p>
+            <div class="card-footer-link">
+              <a href={`/news/${post.slug}/`} class="read-more">Read full update →</a>
+            </div>
+          </Postcard>
+        ))}
+
+        <Postcard
+          stamp="OPEN CALLS & UPCOMING"
+          rotate={-0.6}
+          bg="butter"
+        >
+          <span class="card-kicker kicker--call">Calls &amp; Dates</span>
+          <h3>Take part or mark your calendar</h3>
+          {upcomingEvents.length > 0 ? (
+            <ul class="upcoming-calls-list">
+              {upcomingEvents.map((ev) => (
+                <li>
+                  <span class="call-date">{formatDate(ev.data.date)} · {ev.data.city}</span>
+                  <strong>{ev.data.title}</strong>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Check our full 18-month road trip and events page for upcoming community dates.</p>
+          )}
+          <div class="calls-actions">
+            <a href="/events/" class="btn">See events &amp; calls</a>
+            <a href="#cities" class="read-more">Save a workshop place →</a>
+          </div>
+        </Postcard>
       </div>
     </div>
   </section>
@@ -454,61 +535,6 @@ function formatDate(d: Date) {
       <p class="promise-footnote">
         Results are measured with pre/post surveys, reflection logs and focus groups across all three partner countries, presented at our <strong>November 2027</strong> final conferences and published openly through <strong>February 2028</strong>.
       </p>
-    </div>
-  </section>
-
-  <!-- 11. News & events -->
-  <section class="section-band band-paper" aria-labelledby="news-events-heading">
-    <div class="container">
-      <div class="section-header">
-        <Stamp text="PROJECT LOGBOOK" variant="brick" rotate={-1.5} />
-        <h2 id="news-events-heading">News &amp; events</h2>
-      </div>
-
-      <div class="grid-3">
-        {latestNews.map((post, idx) => (
-          <Postcard
-            stamp={`${formatDate(post.data.date)} · ${post.data.city}`}
-            rotate={idx % 2 === 0 ? -0.8 : 0.9}
-          >
-            {post.data.image && (
-              <div class="home-news-thumb">
-                <Image
-                  src={post.data.image}
-                  alt={post.data.imageAlt || post.data.title}
-                  widths={[360, 640]}
-                  sizes="(max-width: 960px) 100vw, 340px"
-                />
-              </div>
-            )}
-            <span class="card-kicker">News</span>
-            <h3>
-              <a href={`/news/${post.slug}/`}>{post.data.title}</a>
-            </h3>
-            <p>{post.data.summary}</p>
-            <div class="card-footer-link">
-              <a href={`/news/${post.slug}/`} class="read-more">Read news post →</a>
-            </div>
-          </Postcard>
-        ))}
-
-        {nextEvent && (
-          <Postcard
-            stamp={`NEXT EVENT · ${formatDate(nextEvent.data.date)}`}
-            rotate={-1}
-            bg="mint"
-          >
-            <span class="card-kicker">Upcoming Event</span>
-            <h3>
-              <a href="/events/">{nextEvent.data.title}</a>
-            </h3>
-            <p>{nextEvent.data.summary}</p>
-            <div class="card-footer-link">
-              <a href="/events/" class="read-more">See all events →</a>
-            </div>
-          </Postcard>
-        )}
-      </div>
     </div>
   </section>
 
@@ -1005,7 +1031,34 @@ function formatDate(d: Date) {
     max-width: 780px;
   }
 
-  /* Section 11: News & events */
+  /* News, Updates & Open Calls */
+  .updates-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .updates-heading-block {
+    max-width: 680px;
+  }
+
+  .updates-heading-block h2 {
+    margin-top: 0.75rem;
+  }
+
+  .updates-heading-block p {
+    margin-bottom: 0;
+  }
+
+  .updates-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .home-news-thumb {
     margin-bottom: 0.9rem;
     border: 2px solid var(--plum);
@@ -1022,12 +1075,57 @@ function formatDate(d: Date) {
 
   .card-kicker {
     display: inline-block;
-    font-size: 0.78rem;
+    align-self: flex-start;
+    font-size: 0.76rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+    color: var(--plum);
+    background-color: var(--butter);
+    border: 1.5px solid var(--plum);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .kicker--call {
+    background-color: var(--brick);
+    color: var(--paper);
+  }
+
+  .upcoming-calls-list {
+    list-style: none;
+    margin: 0.5rem 0 1.25rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .upcoming-calls-list li {
+    background-color: var(--paper);
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .call-date {
+    font-size: 0.8rem;
+    font-weight: 800;
     color: var(--muted);
-    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .calls-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 
   .card-footer-link {

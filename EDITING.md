@@ -37,12 +37,13 @@ If your news post does not have a photo, skip straight to **Step B**.
    - Example: `bonn-local-workshop-may-2027.md`
 4. Copy and paste one of the two templates below into the big text editor box:
 
-#### Template 1: News post WITHOUT a photo
+#### Template 1: News post or Open Call WITHOUT a photo
 ```markdown
 ---
 title: "Local workshop in Bonn brings 20 adults together"
 date: 2027-05-19
 city: "Bonn, Germany"
+category: "news" # use "news", "call" (for Open Calls), or "update"
 summary: "Twenty adults spent a creative day drawing postcards and sharing stories at Integrational e.V."
 consent: false
 ---
