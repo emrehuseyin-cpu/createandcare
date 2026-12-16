@@ -135,6 +135,39 @@ import modernGelisimLogo from '../../assets/partners/modern-gelisim-dernegi.png'
     </div>
   </section>
 
+  <!-- Follow Us on Social Media -->
+  <section class="section-band band-sky" aria-labelledby="social-heading">
+    <div class="container">
+      <div class="social-follow-box">
+        <div>
+          <Stamp text="STAY CONNECTED" variant="dashed" fill="paper" rotate={-1.2} />
+          <h2 id="social-heading">Follow CREATE &amp; CARE online</h2>
+          <p class="lead">
+            Follow our official Instagram channel for behind-the-scenes snapshots from Bonn, Madeira and Eskişehir, open workshop calls and exhibition news.
+          </p>
+        </div>
+        <div class="social-follow-actions">
+          <a
+            href="https://www.instagram.com/createandcareeu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Follow @createandcareeu on Instagram ↗
+          </a>
+          <a
+            href="https://epale.ec.europa.eu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-paper"
+          >
+            Visit EPALE ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Support Services Notice -->
   <section class="section-band band-butter" aria-labelledby="support-heading">
     <div class="container">
@@ -204,6 +237,35 @@ import modernGelisimLogo from '../../assets/partners/modern-gelisim-dernegi.png'
 
   .contact-list dd {
     margin: 0.15rem 0 0 0;
+  }
+
+  .social-follow-box {
+    background-color: var(--paper);
+    border: var(--border-thick);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    box-shadow: var(--shadow-hard);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .social-follow-box h2 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .social-follow-box p {
+    margin-bottom: 0;
+    max-width: 600px;
+  }
+
+  .social-follow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
   }
 
   .support-card {

@@ -85,6 +85,14 @@ function formatDate(d: Date) {
         <div class="updates-quick-links">
           <a href="/news/" class="btn btn-paper">All news &amp; calls →</a>
           <a href="/events/" class="btn btn-butter">Events calendar</a>
+          <a
+            href="https://www.instagram.com/createandcareeu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-rose"
+          >
+            Instagram @createandcareeu ↗
+          </a>
         </div>
       </div>
 
@@ -1056,6 +1064,17 @@ function formatDate(d: Date) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  .btn-rose {
+    background-color: var(--rose);
+    color: var(--plum);
+  }
+
+  .btn-rose:hover {
+    background-color: var(--peach);
+    color: var(--plum);
+    box-shadow: var(--shadow-hard-sm);
   }
 
   .home-news-thumb {
