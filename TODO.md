@@ -15,11 +15,8 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 - [ ] `[LANGUAGES]` (×3) — Add the workshop facilitation languages for Bonn, Madeira, and Eskişehir in `src/pages/index.astro` and `src/content/events/local-workshops-may-2027.md`.
 - [x] `[CITY EMAIL]` (×3) — Updated registration and enquiry email addresses for Bonn (`integrationalev@gmail.com`), Madeira (`associacaoramifica@gmail.com`), and Eskişehir (`projects@moderngelisim.org.tr`) in `src/pages/index.astro` and `src/pages/contact/index.astro`.
 
-## 3. Mental Health Support Services Notice (`src/pages/index.astro`, `src/pages/contact/index.astro`)
-- [ ] `[LOCAL SUPPORT SERVICE AND NUMBER PER COUNTRY]` — Replace in `src/pages/index.astro` and `src/pages/contact/index.astro`.
-- [ ] `[LOCAL SUPPORT SERVICE AND NUMBER — GERMANY]` — e.g. TelefonSeelsorge (`116 123` / `0800 111 0 111`) in `src/pages/contact/index.astro`.
-- [ ] `[LOCAL SUPPORT SERVICE AND NUMBER — PORTUGAL]` — e.g. SNS 24 (`808 24 24 24`) / SOS Voz Amiga in `src/pages/contact/index.astro`.
-- [ ] `[LOCAL SUPPORT SERVICE AND NUMBER — TÜRKİYE]` — e.g. emergency/social support helplines (`112` / `183`) in `src/pages/contact/index.astro`.
+## 3. Non-Clinical Notice (`src/pages/index.astro`, `src/pages/contact/index.astro`)
+- [x] Removed `[LOCAL SUPPORT SERVICE AND NUMBER ...]` placeholders from `src/pages/index.astro` and `src/pages/contact/index.astro` (kept the non-clinical learning project notice).
 
 ## 4. Partner Contacts & Descriptions (`src/pages/about/index.astro`, `src/pages/contact/index.astro`)
 - [ ] `[PARTNER DESCRIPTION / WEBSITE — INTEGRATIONAL e.V.]` (`src/pages/about/index.astro`)
