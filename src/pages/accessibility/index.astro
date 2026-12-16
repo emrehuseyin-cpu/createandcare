@@ -12,7 +12,7 @@ import Stamp from '../../components/Stamp.astro';
       <Stamp text="WCAG 2.1 AA · KEYBOARD & SCREEN-READER FRIENDLY" variant="brick" rotate={-1} />
       <h1>Accessibility Statement</h1>
       <p class="lead">
-        We built `createandcare.eu` so adults of all backgrounds and abilities can read, navigate and take part easily.
+        We built <strong>createandcare.eu</strong> so adults of all backgrounds and abilities can read, navigate and take part easily.
       </p>
     </div>
   </section>
@@ -22,15 +22,24 @@ import Stamp from '../../components/Stamp.astro';
       <div class="legal-card prose">
         <h2>How We Designed for Accessibility</h2>
         <ul>
-          <li><strong>High-contrast Pastel Retro palette:</strong> All text pairings pass WCAG 2.1 AA contrast requirements (at least 4.5:1 for body copy, with primary `--plum` text exceeding 7.8:1 across all pastel backgrounds).</li>
-          <li><strong>Full keyboard navigation:</strong> Every interactive element is reachable via `Tab`, features a clear `3px solid` brick-red focus outline, and includes a “Skip to main content” link.</li>
-          <li><strong>Respects reduced motion:</strong> Visitors with `prefers-reduced-motion: reduce` enabled experience no transitions or animated movement.</li>
+          <li><strong>High-contrast Pastel Retro palette:</strong> All text pairings pass WCAG 2.1 AA contrast requirements (at least 4.5:1 for body copy, with primary deep plum text exceeding 7.8:1 across all pastel backgrounds).</li>
+          <li><strong>Full keyboard navigation:</strong> Every interactive element is reachable via <code>Tab</code>, features a clear <code>3px solid</code> brick-red focus outline, and includes a “Skip to main content” link.</li>
+          <li><strong>Respects reduced motion:</strong> Visitors with <code>prefers-reduced-motion: reduce</code> enabled experience no transitions or animated movement.</li>
           <li><strong>Works without JavaScript:</strong> If JavaScript is unavailable, the mobile navigation and all three “Who are you?” audience panels remain visible and usable.</li>
           <li><strong>Multilingual typography:</strong> Our self-hosted fonts include full Latin Extended support for German, Portuguese and Turkish characters.</li>
         </ul>
 
-        <h2>Formal Compliance &amp; Feedback Contact</h2>
-        <p><code class="placeholder-tag">[TO BE COMPLETED BY INTEGRATIONAL e.V.]</code></p>
+        <h2>Feedback &amp; Accessibility Contact</h2>
+        <p>
+          If you notice an accessibility barrier anywhere on <code>createandcare.eu</code> or need project materials in an alternative format, please let us know:
+        </p>
+        <div class="contact-box">
+          <p>
+            <strong>Integrational e.V.</strong> (Project Coordinator)<br />
+            Galileistraße 84, 53177 Bonn, Germany<br />
+            Email: <a href="mailto:integrationalev@gmail.com">integrationalev@gmail.com</a> · Phone: <a href="tel:+491784041104">+49 178 404 1104</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -38,10 +47,24 @@ import Stamp from '../../components/Stamp.astro';
 
 <style>
   .legal-card {
+    max-width: 920px;
+    margin-inline: auto;
     background-color: var(--paper);
     border: var(--border-thick);
     border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
     box-shadow: var(--shadow-hard);
+  }
+
+  .contact-box {
+    background-color: var(--butter);
+    border: 2px solid var(--plum);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .contact-box p {
+    margin: 0;
   }
 </style>
