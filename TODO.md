@@ -36,7 +36,7 @@ All placeholders across the website use square brackets `[LIKE THIS]` so you can
 - [ ] `[ARTSTEPS_EXHIBITION_ID]` — Replace with the live Artsteps exhibition ID when the VR gallery opens in October 2027.
 
 ## 7. Legal Pages (`src/pages/imprint/`, `src/pages/privacy/`, `src/pages/accessibility/`, `src/pages/consent/`)
-- [ ] `[TO BE COMPLETED BY INTEGRATIONAL e.V.]` in `src/pages/imprint/index.astro` (authorised board representatives, Vereinsregister court & VR number, editorial responsible person).
+- [x] `src/pages/imprint/index.astro` — Removed unconfirmed board/register/editorial placeholders so Imprint shows clean verified details (can add Vereinsregister VR number later once supplied).
 - [x] `src/pages/privacy/index.astro` — Completed full GDPR/DSGVO Privacy Policy (controller details, no-cookies/self-hosted fonts/Artsteps two-click external content notice, HostGator server logs & EEA transfer notice, participant/workshop registration privacy notice, GDPR Articles 15–21/7(3)/77 rights, and LDI NRW supervisory authority).
 - [x] `src/pages/accessibility/index.astro` — Added Integrational e.V. feedback contact details.
 - [x] `src/pages/consent/index.astro` — Added consent withdrawal contact details and GDPR/KunstUrhG legal basis.
